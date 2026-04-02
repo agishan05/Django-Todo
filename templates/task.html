@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Add Task</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+}
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+background:#f2f2f2;
+}
+
+form{
+width:420px;
+margin:80px auto;
+background:white;
+border-radius:6px;
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+padding-bottom:20px;
+}
+
+h2{
+margin:0;
+padding:18px;
+color:white;
+background:linear-gradient(to right,orangered);
+border-radius:6px 6px 0 0;
+font-weight:normal;
+}
+
+label{
+display:block;
+margin:20px 25px 5px;
+color:#555;
+}
+
+input[type="text"],textarea{
+width:85%;
+margin:0 25px 15px;
+padding:10px;
+border:1px solid #ccc;
+border-radius:4px;
+font-size:14px;
+}
+
+textarea{
+height:80px;
+resize:none;
+}
+
+input[type="checkbox"]{
+margin-left:25px;
+}
+
+button{
+margin-left:25px;
+padding:8px 18px;
+border:1px solid orangered;
+background:white;
+color:orangered;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:orangered;
+color:white;
+}
+
+.back{
+margin-left:25px;
+text-decoration:none;
+font-weight:bold;
+color:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<form method="POST" action="{% url 'addtask' %}">
+
+<h2>Add Task</h2>
+
+{% csrf_token %}
+
+<label>Task Name</label>
+<input type="text" name="task" required>
+
+<label>Description</label>
+<textarea name="desc"></textarea>
+
+<label>Completed</label>
+<input type="checkbox" name="complete">
+
+<br><br>
+
+<button type="submit">
+Save Task
+</button>
+
+<br><br>
+
+<a class="back" href="{% url 'todo' %}">
+Back
+</a>
+
+</form>
+
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<form action="{% url 'success' %}" method="POST">
+    {% csrf_token %}
+
+    <h1>Register</h1>
+
+    <label>Username</label><br>
+    <input type="text" name="name" class="box" required><br>
+
+    <label>Password</label><br>
+    <input type="password" name="password" class="box" required><br>
+
+    <label>Confirm Password</label><br>
+    <input type="password" name="confirm" class="box" required><br>
+
+    <input type="submit" value="Register" class="sub">
+</form>
+
+<p style="color:red; text-align:center;">{{ error }}</p>
+
+<p style="text-align:center;">
+    Already have an account?
+    <a href="{% url 'login' %}">Login</a>
+</p>
+
+</body>
+</html>
